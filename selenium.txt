@@ -1,4 +1,4 @@
-package labc.labc;
+
 	import java.time.Duration;
 	import org.openqa.selenium.By;
 	import org.openqa.selenium.WebDriver;
@@ -7,7 +7,7 @@ package labc.labc;
 	import org.openqa.selenium.support.ui.WebDriverWait;
 
 
-	public class labc {
+	public class LoginTest {
 	    public static void main(String[] args) throws Exception {
 	        String username = "", password = "", expectedTitle = "IONERP";
 	        WebDriver driver = new ChromeDriver();
