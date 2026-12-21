@@ -1,0 +1,112 @@
+========================================
+1. DOCKER COMMANDS (CMD)
+========================================
+
+docker pull anilkumarbh/abh-json:1.0
+docker images
+docker rm -f devops-api
+docker run -d --name devops-api -p 4000:3000 anilkumarbh/abh-json:1.0
+docker ps
+
+Verify:
+http://localhost:4000/posts
+
+
+========================================
+2. POST - CREATE POST
+========================================
+
+POST http://localhost:4000/posts
+
+Body (raw → JSON):
+
+{
+    "title": "DevOps Lab Exam",
+    "body": "Testing POST via Docker",
+    "userId": 1
+}
+
+Tests:
+
+pm.test("Status 201", () => pm.response.to.have.status(201));
+pm.test("Check Title", () =>
+pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+
+========================================
+3. GET - ALL POSTS
+========================================
+
+GET http://localhost:4000/posts
+
+Tests:
+
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+
+========================================
+4. GET - SINGLE POST
+========================================
+
+GET http://localhost:4000/posts/2
+
+Tests:
+
+pm.test("Status 200", () => pm.response.to.have.status(200));
+pm.test("Check Title", () =>
+pm.expect(pm.response.json().title).to.eql("DevOps Lab Exam"));
+
+
+========================================
+5. PUT - UPDATE POST
+========================================
+
+PUT http://localhost:4000/posts/2
+
+Body (raw → JSON):
+
+{
+    "title": "Updated Local Post",
+    "body": "Updated via PUT",
+    "userId": 1
+}
+
+Tests:
+
+pm.test("Status 200", () => pm.response.to.have.status(200));
+pm.test("Check Update", () =>
+pm.expect(pm.response.json().title).to.eql("Updated Local Post"));
+
+
+========================================
+6. DELETE - REMOVE POST
+========================================
+
+DELETE http://localhost:4000/posts/2
+
+Tests:
+
+pm.test("Status 200", () => pm.response.to.have.status(200));
+
+
+========================================
+7. GET - NEGATIVE TEST
+========================================
+
+GET http://localhost:4000/posts/2
+
+Tests:
+
+pm.test("Status 404", () => pm.response.to.have.status(404));
+
+
+========================================
+8. CLEANUP
+========================================
+
+docker rm -f devops-api
+
+
+NOTE:
+If POST returns an ID other than 2,
+use the returned ID in requests 4, 5, 6 and 7.
